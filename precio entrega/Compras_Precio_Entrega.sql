@@ -19,7 +19,7 @@ SELECT
     PDN1."Dscription" AS "Descripcion de articulo",
     PDN1."Quantity" AS "Cantidad",
     PDN1."PriceAfVAT" AS "Precio por unidad",
-    PDN1."LineTotal" AS "Total de linea",
+    PCH1."LineTotal" AS "Total de linea",
 
     -- IVA
     TO_VARCHAR(TO_INT(PDN1."VatPrcnt")) || '%' AS "IVA",
@@ -44,7 +44,7 @@ SELECT
     OIPF."DocNum" AS "No Precio Entrega",
 
     -- Costo total
-    (PDN1."LineTotal" + COALESCE(IPF1."TtlExpndLC", 0) + COALESCE(PDN1."VatSum", 0)) AS "Costo total",
+    (PCH1."LineTotal" + COALESCE(IPF1."TtlExpndLC", 0) + COALESCE(PDN1."VatSum", 0)) AS "Costo total",
 
     -- UDF
     OPCH."U_UDF_UUID" AS "UDF_UUID",
